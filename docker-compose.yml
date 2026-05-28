@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    environment:
+      APP_VERSION: ${APP_VERSION:-v1}
+      ROUTES_URL: http://host.docker.internal:3000
+      NODE_OPTIONS: "--max-old-space-size=2048"
+      PORT: "4000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    stop_signal: SIGINT
+    stop_grace_period: 30s
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 4g

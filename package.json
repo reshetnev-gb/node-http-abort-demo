@@ -1,0 +1,32 @@
+{
+  "name": "node-http-abort-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Benchmark: cancelling in-flight work in Node.js HTTP handlers with AbortController",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gen:routes": "node scripts/generate-routes.mjs",
+    "build:comparison": "node scripts/build-comparison.mjs",
+    "static": "npx -y serve -l 3000 routes",
+    "v1": "node src/v1.js",
+    "v2": "node src/v2.js",
+    "v3": "node src/v3.js",
+    "load": "autocannon -c 100 -d 60 -t 5 http://localhost:4000/route",
+    "demo:v1": "VERSION=v1 sh scripts/demo.sh",
+    "demo:v2": "VERSION=v2 sh scripts/demo.sh",
+    "demo:v3": "VERSION=v3 sh scripts/demo.sh",
+    "demo:reset": "sh scripts/demo-reset.sh"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0",
+    "clinic": "^13.0.0",
+    "prettier": "^3.8.3"
+  }
+}
