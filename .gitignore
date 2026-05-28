@@ -1,6 +1,5 @@
 node_modules
 routes/*.json
-.clinic
 clinic
 clinic-reports
 .DS_Store

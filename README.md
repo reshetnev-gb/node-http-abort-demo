@@ -10,6 +10,22 @@ Three versions of the same `/route` endpoint:
 
 Each version is hit with the same `autocannon` load and profiled with `clinic doctor`.
 
+## Inspect pre-built results
+
+The `.clinic/` directory ships with the actual reports from the run reflected in the table below — no Docker, no Node, no setup required. Open the HTML files locally:
+
+- `.clinic/v1-clinic-doctor.html` — baseline, Event Loop Delay ~120 ms, Active Handles grow without bound
+- `.clinic/v2-clinic-doctor.html` — with `AbortController`, Event Loop Delay ~30 ms, Active Handles stable around 180
+- `.clinic/v3-clinic-doctor.html` — boolean-flag fallback, in between
+- `.clinic/comparison.html` — overlay of all three (CPU, Heap, Event Loop Delay, Active Handles)
+- `.clinic/v{1,2,3}-autocannon.log` — raw `autocannon` output (latency histogram, RPS, totals)
+
+To produce a fresh comparison overlay from your own runs:
+
+```bash
+npm run build:comparison
+```
+
 ## Quick start
 
 You need Docker, Node.js 22+ (for the optional local mode), and a free port `4000` / `3000`.
@@ -78,6 +94,12 @@ scripts/
   run-clinic.sh       # entrypoint used inside the container
   build-comparison.mjs # overlay three Clinic.js reports into one HTML
   generate-routes.mjs # produce the fixture JSONs
+.clinic/
+  v1-clinic-doctor.html   # baseline profile (open in a browser)
+  v2-clinic-doctor.html   # AbortController profile
+  v3-clinic-doctor.html   # boolean flag profile
+  comparison.html         # overlay of all three
+  v{1,2,3}-autocannon.log # raw autocannon output
 Dockerfile
 docker-compose.yml
 package.json
